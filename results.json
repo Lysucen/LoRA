@@ -1,0 +1,511 @@
+{
+  "status": "complete_with_prediction_files",
+  "data": "logo-detailed-prompt-main/valid.jsonl",
+  "num_validation_rows": 17,
+  "environment": {
+    "python": "/usr/local/bin/python",
+    "dependencies": {
+      "torch": true,
+      "transformers": true,
+      "peft": true,
+      "datasets": true,
+      "modelscope": true,
+      "swift": true,
+      "accelerate": true,
+      "safetensors": true
+    }
+  },
+  "oracle_target_reward": {
+    "summary": {
+      "count": 17,
+      "mean": 0.950988,
+      "median": 0.953897,
+      "min": 0.892167,
+      "max": 0.986583
+    },
+    "examples": [
+      {
+        "index": 0,
+        "prompt_preview": "A soft rounded-square badge in warm cream sits behind everything as the base shape, giving a friendly frame like a piece of paper; a thick wobbly crayon-style circle outline in cor",
+        "score": 0.915,
+        "subscores": {
+          "validity": 1.0,
+          "viewbox": 1.0,
+          "elements": 1.0,
+          "colors": 0.75,
+          "coordinates": 1.0,
+          "degenerate": 1.0,
+          "keyword": 0.5
+        }
+      },
+      {
+        "index": 1,
+        "prompt_preview": "A soft circular badge in pale gray-blue (#E8ECEF) sits centered as the base, giving the mark a stable, coin-like foundation; behind the main figures, a simplified rising sun with t",
+        "score": 0.955667,
+        "subscores": {
+          "validity": 0.95,
+          "viewbox": 1.0,
+          "elements": 1.0,
+          "colors": 1.0,
+          "coordinates": 1.0,
+          "degenerate": 1.0,
+          "keyword": 0.666667
+        }
+      },
+      {
+        "index": 2,
+        "prompt_preview": "Center a rounded amber bottle silhouette with a narrow neck and gentle shoulders, filled solid with deep forest green to root the mark in craft brewing tradition; inside the bottle",
+        "score": 0.94,
+        "subscores": {
+          "validity": 1.0,
+          "viewbox": 1.0,
+          "elements": 1.0,
+          "colors": 0.75,
+          "coordinates": 1.0,
+          "degenerate": 1.0,
+          "keyword": 0.75
+        }
+      },
+      {
+        "index": 3,
+        "prompt_preview": "Center a rounded circular badge in deep charcoal (#2D2A26) as a solid backing plate to give the mark weight and contrast against the cream background; inside it, draw a simplified ",
+        "score": 0.986583,
+        "subscores": {
+          "validity": 1.0,
+          "viewbox": 1.0,
+          "elements": 1.0,
+          "colors": 0.9375,
+          "coordinates": 0.966667,
+          "degenerate": 1.0,
+          "keyword": 1.0
+        }
+      },
+      {
+        "index": 4,
+        "prompt_preview": "Centered on a clean white background, a large soft-edged circle in warm orange forms the base like a cross-section of citrus fruit; inside it, thin curved white lines radiate from ",
+        "score": 0.952683,
+        "subscores": {
+          "validity": 1.0,
+          "viewbox": 1.0,
+          "elements": 1.0,
+          "colors": 0.9375,
+          "coordinates": 0.962617,
+          "degenerate": 1.0,
+          "keyword": 0.666667
+        }
+      },
+      {
+        "index": 5,
+        "prompt_preview": "Center a soft circular backdrop in pale sky blue (#8ECAE6) representing calm and openness; within it place a simplified human head-in-profile silhouette facing right, rendered in d",
+        "score": 0.939,
+        "subscores": {
+          "validity": 0.95,
+          "viewbox": 1.0,
+          "elements": 1.0,
+          "colors": 1.0,
+          "coordinates": 1.0,
+          "degenerate": 1.0,
+          "keyword": 0.5
+        }
+      },
+      {
+        "index": 6,
+        "prompt_preview": "Centered on a soft cream background, a large single hexagon outlined in deep amber forms the backbone of the mark, evoking a honeycomb cell; behind it, faint smaller hexagons tile ",
+        "score": 0.962986,
+        "subscores": {
+          "validity": 1.0,
+          "viewbox": 1.0,
+          "elements": 1.0,
+          "colors": 0.75,
+          "coordinates": 0.985612,
+          "degenerate": 1.0,
+          "keyword": 1.0
+        }
+      },
+      {
+        "index": 7,
+        "prompt_preview": "Center a soft circular badge in dark charcoal (#2B2B2B) as a subtle backdrop disc for contrast; on top, draw a simplified white chef's toque (puffy rounded top with a fitted band) ",
+        "score": 0.975,
+        "subscores": {
+          "validity": 1.0,
+          "viewbox": 1.0,
+          "elements": 1.0,
+          "colors": 1.0,
+          "coordinates": 1.0,
+          "degenerate": 1.0,
+          "keyword": 0.75
+        }
+      },
+      {
+        "index": 8,
+        "prompt_preview": "A dark forest-green hexagon badge with a slightly rounded outline sits centered as the base emblem shape, edged with a thin golden border for a rustic stamped look; inside, a light",
+        "score": 0.927813,
+        "subscores": {
+          "validity": 1.0,
+          "viewbox": 1.0,
+          "elements": 1.0,
+          "colors": 0.5,
+          "coordinates": 0.984375,
+          "degenerate": 1.0,
+          "keyword": 1.0
+        }
+      },
+      {
+        "index": 9,
+        "prompt_preview": "Centered on a dark charcoal-brown circular badge background, a weathered stone archway forms the outer frame suggesting ancient ruins; inside the arch, a classical fluted column st",
+        "score": 0.953897,
+        "subscores": {
+          "validity": 1.0,
+          "viewbox": 1.0,
+          "elements": 1.0,
+          "colors": 0.6875,
+          "coordinates": 0.983193,
+          "degenerate": 1.0,
+          "keyword": 1.0
+        }
+      },
+      {
+        "index": 10,
+        "prompt_preview": "Center a thin perfect circle outline in soft cream as a quiet backdrop halo, giving the mark a boutique, contained feel; inside it, place a sleek abstract silhouette combining an o",
+        "score": 0.970659,
+        "subscores": {
+          "validity": 1.0,
+          "viewbox": 1.0,
+          "elements": 1.0,
+          "colors": 1.0,
+          "coordinates": 0.968992,
+          "degenerate": 1.0,
+          "keyword": 0.75
+        }
+      },
+      {
+        "index": 11,
+        "prompt_preview": "Center a soft rounded circle badge in pale sky blue as the background shape, giving the logo a friendly coin-like frame. Behind the top of the circle, place a simple bright yellow ",
+        "score": 0.964,
+        "subscores": {
+          "validity": 0.95,
+          "viewbox": 1.0,
+          "elements": 1.0,
+          "colors": 1.0,
+          "coordinates": 1.0,
+          "degenerate": 1.0,
+          "keyword": 0.75
+        }
+      },
+      {
+        "index": 12,
+        "prompt_preview": "Center a soft rounded circle in warm off-white (#FFF8F0) as the base plate background, giving the mark a friendly badge shape; behind it place a subtle teal (#2EC4B6) drop shadow o",
+        "score": 0.95,
+        "subscores": {
+          "validity": 1.0,
+          "viewbox": 1.0,
+          "elements": 1.0,
+          "colors": 1.0,
+          "coordinates": 1.0,
+          "degenerate": 1.0,
+          "keyword": 0.5
+        }
+      },
+      {
+        "index": 13,
+        "prompt_preview": "Center a large soft-edged circle in deep navy as the background badge, giving weight and a tailoring-guild feel; inside it, place a slender golden needle angled diagonally from low",
+        "score": 0.892167,
+        "subscores": {
+          "validity": 0.9,
+          "viewbox": 1.0,
+          "elements": 1.0,
+          "colors": 0.625,
+          "coordinates": 1.0,
+          "degenerate": 1.0,
+          "keyword": 0.666667
+        }
+      },
+      {
+        "index": 14,
+        "prompt_preview": "A soft circular backdrop in pale off-white fills the canvas edge to edge, giving the mark room to breathe; centered within it, a gently curved vertical spine made of 6-7 rounded ve",
+        "score": 0.966667,
+        "subscores": {
+          "validity": 1.0,
+          "viewbox": 1.0,
+          "elements": 1.0,
+          "colors": 1.0,
+          "coordinates": 1.0,
+          "degenerate": 1.0,
+          "keyword": 0.666667
+        }
+      },
+      {
+        "index": 15,
+        "prompt_preview": "Center a dark navy circular backdrop that gives the mark depth and contrast against the background; inset within it, place a bold octagonal shield outline rendered in a bright viol",
+        "score": 0.948008,
+        "subscores": {
+          "validity": 1.0,
+          "viewbox": 1.0,
+          "elements": 1.0,
+          "colors": 0.875,
+          "coordinates": 0.932203,
+          "degenerate": 1.0,
+          "keyword": 0.75
+        }
+      },
+      {
+        "index": 16,
+        "prompt_preview": "A soft circular badge sits at the back as a pale sage-green disc, grounding the mark with a sense of wholeness and the earth. Behind the upper half of the circle, a simplified radi",
+        "score": 0.966667,
+        "subscores": {
+          "validity": 1.0,
+          "viewbox": 1.0,
+          "elements": 1.0,
+          "colors": 1.0,
+          "coordinates": 1.0,
+          "degenerate": 1.0,
+          "keyword": 0.666667
+        }
+      }
+    ]
+  },
+  "base_model": {
+    "summary": {
+      "count": 17,
+      "mean": 0.002941,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.05
+    },
+    "examples": [
+      {
+        "index": 0,
+        "score": 0.0,
+        "subscores": {}
+      },
+      {
+        "index": 1,
+        "score": 0.0,
+        "subscores": {}
+      },
+      {
+        "index": 2,
+        "score": 0.05,
+        "subscores": {}
+      },
+      {
+        "index": 3,
+        "score": 0.0,
+        "subscores": {}
+      },
+      {
+        "index": 4,
+        "score": 0.0,
+        "subscores": {}
+      },
+      {
+        "index": 5,
+        "score": 0.0,
+        "subscores": {}
+      },
+      {
+        "index": 6,
+        "score": 0.0,
+        "subscores": {}
+      },
+      {
+        "index": 7,
+        "score": 0.0,
+        "subscores": {}
+      },
+      {
+        "index": 8,
+        "score": 0.0,
+        "subscores": {}
+      },
+      {
+        "index": 9,
+        "score": 0.0,
+        "subscores": {}
+      },
+      {
+        "index": 10,
+        "score": 0.0,
+        "subscores": {}
+      },
+      {
+        "index": 11,
+        "score": 0.0,
+        "subscores": {}
+      },
+      {
+        "index": 12,
+        "score": 0.0,
+        "subscores": {}
+      },
+      {
+        "index": 13,
+        "score": 0.0,
+        "subscores": {}
+      },
+      {
+        "index": 14,
+        "score": 0.0,
+        "subscores": {}
+      },
+      {
+        "index": 15,
+        "score": 0.0,
+        "subscores": {}
+      },
+      {
+        "index": 16,
+        "score": 0.0,
+        "subscores": {}
+      }
+    ],
+    "prediction_file": "base_predictions_stable_v4_noprefix.jsonl",
+    "complete_svg_count": 1,
+    "empty_prediction_count": 0,
+    "num_prediction_rows": 17
+  },
+  "tuned_model": {
+    "summary": {
+      "count": 17,
+      "mean": 0.298976,
+      "median": 0.05,
+      "min": 0.0,
+      "max": 0.983529
+    },
+    "examples": [
+      {
+        "index": 0,
+        "score": 0.05,
+        "subscores": {}
+      },
+      {
+        "index": 1,
+        "score": 0.05,
+        "subscores": {}
+      },
+      {
+        "index": 2,
+        "score": 0.946543,
+        "subscores": {
+          "validity": 1.0,
+          "viewbox": 1.0,
+          "elements": 1.0,
+          "colors": 1.0,
+          "coordinates": 0.975309,
+          "degenerate": 1.0,
+          "keyword": 0.5
+        }
+      },
+      {
+        "index": 3,
+        "score": 0.0,
+        "subscores": {}
+      },
+      {
+        "index": 4,
+        "score": 0.905333,
+        "subscores": {
+          "validity": 1.0,
+          "viewbox": 1.0,
+          "elements": 1.0,
+          "colors": 1.0,
+          "coordinates": 0.8,
+          "degenerate": 1.0,
+          "keyword": 0.333333
+        }
+      },
+      {
+        "index": 5,
+        "score": 0.05,
+        "subscores": {}
+      },
+      {
+        "index": 6,
+        "score": 0.05,
+        "subscores": {}
+      },
+      {
+        "index": 7,
+        "score": 0.05,
+        "subscores": {}
+      },
+      {
+        "index": 8,
+        "score": 0.0,
+        "subscores": {}
+      },
+      {
+        "index": 9,
+        "score": 0.05,
+        "subscores": {}
+      },
+      {
+        "index": 10,
+        "score": 0.05,
+        "subscores": {}
+      },
+      {
+        "index": 11,
+        "score": 0.983529,
+        "subscores": {
+          "validity": 1.0,
+          "viewbox": 1.0,
+          "elements": 1.0,
+          "colors": 1.0,
+          "coordinates": 0.882353,
+          "degenerate": 1.0,
+          "keyword": 1.0
+        }
+      },
+      {
+        "index": 12,
+        "score": 0.0,
+        "subscores": {}
+      },
+      {
+        "index": 13,
+        "score": 0.05,
+        "subscores": {}
+      },
+      {
+        "index": 14,
+        "score": 0.0,
+        "subscores": {}
+      },
+      {
+        "index": 15,
+        "score": 0.92375,
+        "subscores": {
+          "validity": 1.0,
+          "viewbox": 1.0,
+          "elements": 1.0,
+          "colors": 0.8125,
+          "coordinates": 1.0,
+          "degenerate": 1.0,
+          "keyword": 0.5
+        }
+      },
+      {
+        "index": 16,
+        "score": 0.923431,
+        "subscores": {
+          "validity": 1.0,
+          "viewbox": 1.0,
+          "elements": 1.0,
+          "colors": 0.75,
+          "coordinates": 0.941176,
+          "degenerate": 1.0,
+          "keyword": 0.666667
+        }
+      }
+    ],
+    "prediction_file": "tuned_predictions_stable_v4_noprefix.jsonl",
+    "complete_svg_count": 13,
+    "empty_prediction_count": 0,
+    "num_prediction_rows": 17
+  },
+  "delta": 0.296035,
+  "prediction_comparison": {
+    "compared_rows": 17
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "model_dir": "gemma3-270m",
+  "output_dir": "adapter_stable_v4",
+  "train_rows": 219,
+  "valid_rows": 17,
+  "max_length": 4096,
+  "epochs": 20.0,
+  "learning_rate": 0.0002,
+  "lora_rank": 32,
+  "lora_alpha": 64,
+  "lora_dropout": 0.0,
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "cuda_available": true,
+  "skipped_truncated_train": 0,
+  "skipped_truncated_valid": 0,
+  "eval_enabled": true
+}

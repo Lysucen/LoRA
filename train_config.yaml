@@ -1,0 +1,79 @@
+# Exact experiment configuration draft for Part B.
+# Python environment requested by user:
+#   D:\anaconda3\envs\Alot\python.exe
+
+project:
+  train_data: logo-detailed-prompt-main/train.jsonl
+  valid_data: logo-detailed-prompt-main/valid.jsonl
+  base_model_dir: gemma3-270m
+  output_adapter_dir: adapter
+  reward_file: student_kit/reward.py
+  results_file: results.json
+
+model:
+  family: Gemma 3 270M
+  source: ModelScope
+  local_dir: gemma3-270m
+  repo_id: google/gemma-3-270m
+
+training:
+  method: lora
+  framework_preference: transformers+peft
+  fallback_framework: ms-swift
+  mask_prompt: true
+  train_epochs: 3
+  learning_rate: 0.0002
+  lora_rank: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  max_length: 2048
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 8
+  eval_strategy: steps
+  eval_steps: 25
+  save_steps: 25
+  early_stopping_metric: valid_loss
+  seed: 42
+
+stable_v4_full_svg:
+  rationale: "Stronger PEFT run for improving complete <svg>...</svg> generation after stable_v3 produced too few complete SVGs."
+  framework: transformers+peft
+  train_epochs: 20
+  learning_rate: 0.0002
+  lora_rank: 32
+  lora_alpha: 64
+  lora_dropout: 0.0
+  max_length: 4096
+  max_new_tokens: 4096
+  target_modules: q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj
+  fallback_if_oom:
+    - "Reduce --lora-rank 32 --lora-alpha 64 to --lora-rank 16 --lora-alpha 32."
+    - "Reduce --max-length 4096 to --max-length 3072."
+
+experiments_to_try:
+  lora_rank: [8, 16, 32]
+  learning_rate: [0.0001, 0.0002, 0.0005]
+  max_length: [1024, 2048, 3072]
+  train_sample_count: [64, 128, 219]
+  early_stopping: true
+
+generation_for_eval:
+  do_sample: false
+  temperature: 0.0
+  max_new_tokens: 1536
+  num_beams: 1
+
+commands:
+  dependency_check_windows: "D:\\anaconda3\\envs\\Alot\\python.exe student_kit/train_lora.py --model-dir gemma3-270m"
+  dependency_check_cloud: "python student_kit/train_lora.py --model-dir gemma3-270m"
+  reward_health_check: "python student_kit/eval_self.py --data logo-detailed-prompt-main/valid.jsonl --output results_oracle.json"
+  modelscope_download: "modelscope download --model google/gemma-3-270m --local_dir ./gemma3-270m"
+  smoke_train: "python student_kit/train_peft.py --model-dir gemma3-270m --output-dir adapter_smoke --run-dir runs/smoke --max-train-samples 8 --max-valid-samples 4 --epochs 1 --max-length 1024 --lora-rank 8 --lora-alpha 16 --target-modules q_proj,v_proj --fp16"
+  full_train: "python student_kit/train_peft.py --model-dir gemma3-270m --output-dir adapter --run-dir runs/full-r16 --epochs 3 --max-length 2048 --learning-rate 2e-4 --batch-size 1 --gradient-accumulation-steps 8 --lora-rank 16 --lora-alpha 32 --lora-dropout 0.05 --target-modules q_proj,v_proj --fp16"
+  full_train_stable_v4: "python student_kit/train_peft.py --model-dir gemma3-270m --output-dir adapter_stable_v4 --run-dir runs/stable-v4-r32-l4096 --epochs 20 --max-length 4096 --learning-rate 2e-4 --batch-size 1 --gradient-accumulation-steps 4 --lora-rank 32 --lora-alpha 64 --lora-dropout 0.0 --target-modules q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj --optim adamw_torch"
+  generate_base: "python student_kit/generate.py --model-dir gemma3-270m --data logo-detailed-prompt-main/valid.jsonl --output base_predictions.jsonl --fp16"
+  generate_tuned: "python student_kit/generate.py --model-dir gemma3-270m --adapter-dir adapter --data logo-detailed-prompt-main/valid.jsonl --output tuned_predictions.jsonl --fp16"
+  generate_base_stable_v4: "python student_kit/generate.py --model-dir gemma3-270m --data logo-detailed-prompt-main/valid.jsonl --output base_predictions_stable_v4.jsonl --max-new-tokens 4096 --force-svg-prefix --ignore-eos --dtype float32"
+  generate_tuned_stable_v4: "python student_kit/generate.py --model-dir gemma3-270m --adapter-dir adapter_stable_v4 --data logo-detailed-prompt-main/valid.jsonl --output tuned_predictions_stable_v4.jsonl --max-new-tokens 4096 --force-svg-prefix --ignore-eos --dtype float32"
+  eval_with_predictions: "python student_kit/eval_self.py --base-predictions base_predictions.jsonl --tuned-predictions tuned_predictions.jsonl --output results.json"
+  eval_stable_v4: "python student_kit/eval_self.py --base-predictions base_predictions_stable_v4.jsonl --tuned-predictions tuned_predictions_stable_v4.jsonl --output results_stable_v4.json"
